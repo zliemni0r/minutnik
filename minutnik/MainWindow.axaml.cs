@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -29,6 +30,8 @@ public partial class MainWindow : Window
 
     private readonly IBrush _startButtonBrush = Brush.Parse("#2563EB");
     private readonly IBrush _pauseButtonBrush = Brush.Parse("#D97706");
+
+    private readonly List<string> _history = new();
 
     public MainWindow()
     {
@@ -141,6 +144,10 @@ public partial class MainWindow : Window
             {
                 // Break session completed -> Increment completed cycles and switch back to work session
                 _completedCycles++;
+                _history.Add($"{DateTime.Now:HH:mm} — cykl {_completedCycles}");
+
+                HistoryList.ItemsSource = _history.ToArray();
+
                 _isWorkMode = true;
                 int workMinutes = GetWorkDurationMinutes();
                 _totalPhaseSeconds = workMinutes * 60;

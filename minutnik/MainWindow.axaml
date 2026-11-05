@@ -99,6 +99,7 @@
                                        FontWeight="Bold"
                                        Foreground="#10B981"
                                        HorizontalAlignment="Center" />
+                            <ListBox Name="HistoryList" />
                         </StackPanel>
                     </Grid>
 
